@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manaofy Page 💖</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: radial-gradient(circle at top, #ffb6d9, #ff69b4);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+.container {
+  text-align: center;
+  background: rgba(255,182,193,0.95);
+  padding: 2.5rem;
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(255,20,147,0.7);
+  max-width: 450px;
+  animation: popIn 1s ease;
+}
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 5px #ff1493;
+}
+.gif-box img {
+  max-width: 100%;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 15px rgba(255,20,147,0.5);
+}
+.buttons {
+  position: relative;
+  height: 60px;
+}
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  transition: transform 0.2s, background 0.3s;
+}
+#yesBtn {
+  background: linear-gradient(45deg,#ff69b4,#ff1493);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(255,20,147,0.5);
+  position: relative;
+  z-index:10;
+  cursor: pointer;
+}
+#yesBtn:hover { transform: scale(1.1); background: linear-gradient(45deg,#ff1493,#ff69b4); }
+#noBtn {
+  background:#fff;
+  color:#ff1493;
+  position:fixed;
+  z-index:15;
+  cursor: default;
+}
+.hearts {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+.heart {
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  animation: float 4s linear infinite;
+}
+.heart::before,
+.heart::after {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+.heart::before { top:-10px; left:0; }
+.heart::after { left:10px; top:0; }
+@keyframes float {
+  from { transform: translateY(100vh) rotate(45deg); opacity:1; }
+  to { transform: translateY(-10vh) rotate(45deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+<div class="hearts"></div>
+<div class="container">
+  <h1 id="question">Kya tum abhi bhi naraz ho? 💕</h1>
+  <div class="gif-box">
+    <img id="gif" src="https://media.tenor.com/ufjaxW6a3nAAAAAm/ok.webp" alt="cute gif">
+  </div>
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  "Kya tum abhi bhi naraz ho? 💕",
+  "Kya tum mujhe maaf karogi? 🥺",
+  "Kya tum meri smile ho? 😊",
+  "Kya tum mujhe hamesha pyar karogi? 💞"
+];
+const gifs = [
+  "https://media.tenor.com/rFpcKCCfpJoAAAAm/twitter-sad.webp",
+  "https://media.tenor.com/Sr10jhojARQAAAAm/love-thinking-of-you.webp",
+  "https://media.tenor.com/MH_P_niyN6oAAAAm/%EB%AA%A8%EC%B0%8C%EB%83%A5.webp",
+  "https://media.tenor.com/lnI645QIjMAAAAAi/gatitos-enamorados-besos-de-amor.gif"
+];
+
+let index = 0;
+const questionEl = document.getElementById('question');
+const gifEl = document.getElementById('gif');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const container = noBtn.parentElement;
+
+// Yes button click
+yesBtn.addEventListener('click', () => {
+  index++;
+  if(index < questions.length){
+    questionEl.textContent = questions[index];
+    gifEl.src = gifs[index];
+  } else {
+    questionEl.textContent = "Yay! Tum maan gayi! 🎉💖";
+    gifEl.src = "https://media.tenor.com/lnI645QIjMAAAAAi/gatitos-enamorados-besos-de-amor.gif";
+  }
+});
+
+// No button small move on hover
+noBtn.addEventListener('mouseenter', () => {
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+
+  // Random position within the viewport
+  let newLeft = Math.random() * (window.innerWidth - btnWidth);
+  let newTop = Math.random() * (window.innerHeight - btnHeight);
+
+  noBtn.style.left = newLeft + "px";
+  noBtn.style.top = newTop + "px";
+});
+window.addEventListener("load", () => {
+  noBtn.style.left = "200px"; // or any default value
+  noBtn.style.top = "100px";
+});
+
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (2 + Math.random()*3) + 's';
+  document.querySelector('.hearts').appendChild(heart);
+  setTimeout(()=> heart.remove(),5000);
+},400);
+</script>
+</body>
+</html>
